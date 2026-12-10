@@ -12,11 +12,13 @@ const CATEGORIES = [
 ];
 const STORAGE_KEY = 'la-generala-game-v1';
 const playersGrid = document.querySelector('#players-grid');
+const playerTabs = document.querySelector('#player-tabs');
 const playerForm = document.querySelector('#add-player-form');
 const playerNameInput = document.querySelector('#player-name');
 const roundCount = document.querySelector('#round-count');
 const toast = document.querySelector('#toast');
 let players = loadGame();
+let activePlayerId = players[0]?.id ?? null;
 let toastTimeout;
 
 function loadGame() {
@@ -49,13 +51,52 @@ function saveGame() {
 
 function render() {
   playersGrid.replaceChildren();
+  playerTabs.replaceChildren();
   if (players.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'empty-state';
     empty.textContent = 'Sumá al menos un jugador para empezar la partida.';
     playersGrid.append(empty);
   } else {
-    players.forEach((player, index) => playersGrid.append(createPlayerCard(player, index)));
+    if (!players.some(player => player.id === activePlayerId)) activePlayerId = players[0].id;
+    players.forEach((player, index) => {
+      const tab = document.createElement('button');
+      tab.className = 'player-tab';
+      tab.type = 'button';
+      tab.id = `player-tab-${player.id}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'player-scorecard');
+      tab.setAttribute('aria-selected', String(player.id === activePlayerId));
+      tab.tabIndex = player.id === activePlayerId ? 0 : -1;
+      const number = document.createElement('span');
+      number.className = 'player-tab-number';
+      number.textContent = String(index + 1);
+      const name = document.createElement('span');
+      name.className = 'player-tab-name';
+      name.textContent = player.name;
+      tab.append(number, name);
+      tab.addEventListener('click', () => {
+        activePlayerId = player.id;
+        render();
+      });
+      tab.addEventListener('keydown', event => {
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % players.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + players.length) % players.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = players.length - 1;
+        else return;
+        event.preventDefault();
+        activePlayerId = players[nextIndex].id;
+        render();
+        document.querySelector(`#player-tab-${activePlayerId}`).focus();
+      });
+      playerTabs.append(tab);
+    });
+    const activePlayer = players.find(player => player.id === activePlayerId);
+    playersGrid.setAttribute('role', 'tabpanel');
+    playersGrid.setAttribute('aria-labelledby', `player-tab-${activePlayer.id}`);
+    playersGrid.append(createPlayerCard(activePlayer, players.indexOf(activePlayer)));
   }
   const completedRounds = players.length
     ? Math.max(...players.map(player => CATEGORIES.filter(category => hasScore(player, category.id)).length))
@@ -71,6 +112,7 @@ function hasScore(player, categoryId) {
 function createPlayerCard(player, index) {
   const card = document.createElement('article');
   card.className = 'player-card';
+  card.id = 'player-scorecard';
 
   const head = document.createElement('header');
   head.className = 'player-head';
@@ -156,9 +198,12 @@ function updateScore(playerId, categoryId, input) {
 }
 
 function addPlayer(name) {
-  players.push({ id: crypto.randomUUID(), name, scores: {} });
+  const player = { id: crypto.randomUUID(), name, scores: {} };
+  players.push(player);
+  activePlayerId = player.id;
   saveGame();
   render();
+  document.querySelector(`#player-tab-${player.id}`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function removePlayer(playerId) {
@@ -166,6 +211,7 @@ function removePlayer(playerId) {
   if (!player) return;
   if (!window.confirm(`¿Quitar a ${player.name} de la partida?`)) return;
   players = players.filter(item => item.id !== playerId);
+  if (activePlayerId === playerId) activePlayerId = players[0]?.id ?? null;
   saveGame();
   render();
 }

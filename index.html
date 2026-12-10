@@ -2,19 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#173b2b">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#79c9ec">
     <meta name="description" content="Llevá el puntaje de la Generala en cada ronda, estés donde estés.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="La Generala">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <title>La Generala — Anotador de campo</title>
+    <title>La Generala — Anotador bien argentino</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
         <a class="brand" href="#" aria-label="La Generala, inicio">
-          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span class="flag-icon" aria-hidden="true"><span>☀</span></span>
           <span>LA GENERALA</span>
         </a>
         <button class="text-button" id="new-game" type="button">Nueva partida</button>
@@ -22,42 +26,41 @@
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> ANOTADOR DE CAMPO</p>
-          <h1 id="page-title">Que ruede<br><em>la suerte.</em></h1>
-          <p class="hero-description">El marcador de siempre, listo para la próxima tirada.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNA MESA BIEN NUESTRA</p>
+          <h1 id="page-title">La Generala<br><em>bien porteña.</em></h1>
+          <p class="hero-description">Dados, sobremesa y un marcador con tonada argentina.</p>
         </div>
-        <div class="sunset" aria-hidden="true">
-          <span class="sun"></span>
-          <span class="hill hill-back"></span>
-          <span class="hill hill-front"></span>
-          <span class="grass grass-one"></span>
-          <span class="grass grass-two"></span>
+        <div class="hero-flag" aria-label="Bandera argentina">
+          <span class="flag-sun">☀</span>
         </div>
-        <div class="hero-stamp" aria-hidden="true"><span>BUENAS<br>TIRADAS</span><b>✳</b></div>
+        <img class="hero-firulete" src="firulete.svg" alt="" aria-hidden="true">
+        <div class="hero-stamp" aria-hidden="true"><span>BUENAS<br>TIRADAS</span><b>✦</b></div>
       </section>
 
       <section class="scoreboard" aria-labelledby="scoreboard-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">LA MESA ESTÁ SERVIDA</p>
-            <h2 id="scoreboard-title">Marcador</h2>
+            <p class="eyebrow">¡A JUGAR, CHE!</p>
+            <h2 id="scoreboard-title">La partida</h2>
           </div>
-          <span class="round-count" id="round-count">0 / 11 rondas</span>
+          <span class="round-count" id="round-count">0 / 10 rondas</span>
         </div>
+
+        <div class="player-tabs" id="player-tabs" role="tablist" aria-label="Elegir jugador"></div>
 
         <form class="add-player" id="add-player-form">
           <label class="sr-only" for="player-name">Nombre del jugador</label>
-          <input id="player-name" name="player" maxlength="18" placeholder="Sumar jugador..." autocomplete="off">
-          <button type="submit" aria-label="Agregar jugador">+</button>
+          <input id="player-name" name="player" maxlength="18" placeholder="Nombre del jugador" autocomplete="off">
+          <button type="submit"><span aria-hidden="true">+</span> Sumar</button>
         </form>
 
         <div class="players-grid" id="players-grid" aria-live="polite"></div>
-        <p class="tip"><span aria-hidden="true">✳</span> Anotá cada categoría; la Generala servida vale 100. Los totales se actualizan solos.</p>
+        <p class="tip"><span aria-hidden="true">✦</span> La Generala servida vale 100. Tocá un casillero para anotar.</p>
       </section>
 
       <footer class="footer">
-        <span>Hecho para largas sobremesas.</span>
-        <span class="footer-sun" aria-hidden="true">☼</span>
+        <span>De Buenos Aires al mundo, con cariño.</span>
+        <span class="footer-sun" aria-hidden="true">✦</span>
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
