@@ -1,7 +1,7 @@
 {
-  "name": "La Generala — Anotador bien argentino",
-  "short_name": "La Generala",
-  "description": "Anotá los puntos de la Generala con una app bien argentina.",
+  "name": "Generala Argentina",
+  "short_name": "Generala AR",
+  "description": "Dados, sobremesa y amigos. Anotá los puntos de cada partida.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",

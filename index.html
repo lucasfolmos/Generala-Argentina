@@ -4,22 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#79c9ec">
-    <meta name="description" content="Llevá el puntaje de la Generala en cada ronda, estés donde estés.">
+    <meta name="description" content="Anotá Generala con amigos: dados, sobremesa y puntajes automáticos.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="La Generala">
+    <meta name="apple-mobile-web-app-title" content="Generala Argentina">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <title>La Generala — Anotador bien argentino</title>
+    <title>Generala Argentina</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="La Generala, inicio">
+        <a class="brand" href="#" aria-label="Generala Argentina, inicio">
           <span class="flag-icon" aria-hidden="true"><span>☀</span></span>
-          <span>LA GENERALA</span>
+          <span>GENERALA ARGENTINA</span>
         </a>
         <button class="text-button" id="new-game" type="button">Nueva partida</button>
       </header>
@@ -27,8 +27,8 @@
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> UNA MESA BIEN NUESTRA</p>
-          <h1 id="page-title">La Generala<br><em>bien porteña.</em></h1>
-          <p class="hero-description">Dados, sobremesa y un marcador con tonada argentina.</p>
+          <h1 id="page-title">Generala<br><em>Argentina</em></h1>
+          <p class="hero-description">Dados, sobremesa y amigos.</p>
         </div>
         <div class="hero-flag" aria-label="Bandera argentina">
           <span class="flag-sun">☀</span>
@@ -43,7 +43,7 @@
             <p class="eyebrow">¡A JUGAR, CHE!</p>
             <h2 id="scoreboard-title">La partida</h2>
           </div>
-          <span class="round-count" id="round-count">0 / 10 rondas</span>
+          <span class="round-count" id="round-count">0 / 11 jugadas</span>
         </div>
 
         <div class="player-tabs" id="player-tabs" role="tablist" aria-label="Elegir jugador"></div>
@@ -55,7 +55,7 @@
         </form>
 
         <div class="players-grid" id="players-grid" aria-live="polite"></div>
-        <p class="tip"><span aria-hidden="true">✦</span> La Generala servida vale 100. Tocá un casillero para anotar.</p>
+        <p class="tip"><span aria-hidden="true">✦</span> * = jugada servida. El 0 también cuenta; al completar la planilla aparece el podio.</p>
       </section>
 
       <footer class="footer">
@@ -64,6 +64,32 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="results-dialog" id="results-dialog" aria-labelledby="results-title">
+      <section class="results-card">
+        <button class="results-close" id="close-results" type="button" aria-label="Cerrar resultados">×</button>
+        <div class="results-art" aria-hidden="true">
+          <div class="results-flag"><span></span><b>☀</b><span></span></div>
+          <svg class="trophy" viewBox="0 0 120 120" fill="none">
+            <path d="M32 23h56v17c0 25-11 38-28 38S32 65 32 40V23Z" fill="#F4C34F" stroke="#D59B24" stroke-width="4"/>
+            <path d="M32 31H18v11c0 16 9 25 25 25M88 31h14v11c0 16-9 25-25 25" stroke="#D59B24" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 78v17m-20 8h40M47 95h26v8H47z" fill="#D59B24" stroke="#D59B24" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m60 34 3.5 8 8.5.7-6.5 5.5 2 8.3-7.5-4.4-7.5 4.4 2-8.3-6.5-5.5 8.5-.7 3.5-8Z" fill="#FFF8DB"/>
+          </svg>
+          <span class="confetti confetti-one">✦</span>
+          <span class="confetti confetti-two">✧</span>
+          <span class="confetti confetti-three">✦</span>
+        </div>
+        <p class="results-eyebrow">¡SE TERMINÓ LA PARTIDA!</p>
+        <h2 id="results-title">¡Tenemos podio!</h2>
+        <p class="winner-summary" id="winner-summary"></p>
+        <ol class="podium-list" id="podium-list" aria-label="Podio de la partida"></ol>
+        <p class="share-hint">En el menú del teléfono elegí WhatsApp o Instagram para compartir la imagen del podio.</p>
+        <div class="share-actions">
+          <button class="share-whatsapp" id="share-whatsapp" type="button"><span aria-hidden="true">↗</span> WhatsApp</button>
+          <button class="share-story" id="share-story" type="button"><span aria-hidden="true">✦</span> Compartir imagen</button>
+        </div>
+      </section>
+    </dialog>
     <script src="app.js" defer></script>
   </body>
 </html>
