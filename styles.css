@@ -175,7 +175,17 @@ h1 em { color: var(--sky-deep); }
   box-shadow: 0 5px 14px rgba(24, 60, 91, .1);
   transform: rotate(-8deg);
 }
-.flag-sun { color: #e7ae31; font-size: 23px; line-height: 1; }
+.flag-sun {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  color: #e7ae31;
+  font-size: 13px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+.flag-dice { position: absolute; z-index: 2; width: calc(100% - 6px); height: calc(100% - 6px); }
 .hero-firulete {
   position: absolute;
   z-index: 2;
@@ -440,6 +450,8 @@ h2 {
   letter-spacing: .04em;
 }
 .footer-sun { color: var(--red); font-size: 13px; }
+.footer strong { color: var(--navy); font-weight: 800; }
+.footer-powered strong { color: var(--sky-deep); font-family: ui-monospace, monospace; }
 .toast {
   position: fixed;
   z-index: 5;
@@ -561,7 +573,17 @@ h2 {
   transform: translateX(-50%);
 }
 .results-flag b { color: #e6ad32; font-size: 14px; }
-.trophy { position: absolute; bottom: 8px; width: 90px; height: 90px; }
+.podium-dice {
+  position: absolute;
+  z-index: 2;
+  top: 50px;
+  left: 50%;
+  width: min(220px, 70%);
+  height: 70px;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+.trophy { position: absolute; z-index: 3; bottom: 8px; width: 90px; height: 90px; }
 .confetti { position: absolute; color: var(--sun); }
 .confetti-one { top: 60px; left: 28%; font-size: 15px; }
 .confetti-two { top: 76px; right: 26%; color: var(--sky-deep); font-size: 20px; }
@@ -612,7 +634,7 @@ h2 {
   .hero .eyebrow { margin-bottom: 5px; font-size: 8px; }
   .hero-description { max-width: 165px; font-size: 10px; line-height: 1.35; }
   .hero-flag { width: 104px; height: 68px; top: 21px; right: -15px; }
-  .flag-sun { font-size: 20px; }
+  .flag-sun { font-size: 13px; }
   .hero-firulete { width: 58px; height: 58px; right: 1px; bottom: 5px; }
   .hero-stamp { right: 10px; bottom: 7px; width: 43px; height: 43px; font-size: 5px; }
   .hero-stamp b { font-size: 9px; }

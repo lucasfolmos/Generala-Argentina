@@ -1,4 +1,4 @@
-const CACHE_NAME = 'la-generala-v8';
+const CACHE_NAME = 'la-generala-v10';
 const APP_FILES = [
   './',
   './index.html',

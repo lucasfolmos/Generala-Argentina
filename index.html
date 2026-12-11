@@ -30,8 +30,31 @@
           <h1 id="page-title">Generala<br><em>Argentina</em></h1>
           <p class="hero-description">Dados, sobremesa y amigos.</p>
         </div>
-        <div class="hero-flag" aria-label="Bandera argentina">
-          <span class="flag-sun">☀</span>
+        <div class="hero-flag" aria-label="Bandera argentina con dos dados">
+          <span class="flag-sun" aria-hidden="true">☀</span>
+          <svg class="flag-dice" viewBox="0 0 130 84" aria-hidden="true">
+            <defs>
+              <filter id="flag-dice-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#183c5b" flood-opacity=".28"/>
+              </filter>
+            </defs>
+            <g filter="url(#flag-dice-shadow)" transform="rotate(-12 33.5 45)">
+              <rect x="10" y="23" width="47" height="47" rx="10" fill="#fff" stroke="#183c5b" stroke-opacity=".22" stroke-width="2"/>
+              <g fill="#183c5b">
+                <circle cx="22" cy="35" r="3.2"/><circle cx="45" cy="35" r="3.2"/>
+                <circle cx="33.5" cy="46.5" r="3.2"/>
+                <circle cx="22" cy="58" r="3.2"/><circle cx="45" cy="58" r="3.2"/>
+              </g>
+            </g>
+            <g filter="url(#flag-dice-shadow)" transform="rotate(10 98 39)">
+              <rect x="74" y="15" width="48" height="48" rx="10" fill="#fff" stroke="#183c5b" stroke-opacity=".22" stroke-width="2"/>
+              <g fill="#183c5b">
+                <circle cx="86" cy="27" r="3.2"/><circle cx="110" cy="27" r="3.2"/>
+                <circle cx="86" cy="39" r="3.2"/><circle cx="110" cy="39" r="3.2"/>
+                <circle cx="86" cy="51" r="3.2"/><circle cx="110" cy="51" r="3.2"/>
+              </g>
+            </g>
+          </svg>
         </div>
         <img class="hero-firulete" src="firulete.svg" alt="" aria-hidden="true">
         <div class="hero-stamp" aria-hidden="true"><span>BUENAS<br>TIRADAS</span><b>✦</b></div>
@@ -59,8 +82,9 @@
       </section>
 
       <footer class="footer">
-        <span>De Buenos Aires al mundo, con cariño.</span>
+        <span>desarrollado por <strong>lucasfolmos</strong></span>
         <span class="footer-sun" aria-hidden="true">✦</span>
+        <span class="footer-powered">powered by <strong>&gt;_Tech-House&lt;</strong></span>
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -69,6 +93,24 @@
         <button class="results-close" id="close-results" type="button" aria-label="Cerrar resultados">×</button>
         <div class="results-art" aria-hidden="true">
           <div class="results-flag"><span></span><b>☀</b><span></span></div>
+          <svg class="podium-dice" viewBox="0 0 220 70">
+            <g transform="rotate(-10 56 41)">
+              <rect x="28" y="13" width="56" height="56" rx="12" fill="#fff" stroke="#183c5b" stroke-width="4"/>
+              <g fill="#183c5b">
+                <circle cx="42" cy="27" r="4.3"/><circle cx="70" cy="27" r="4.3"/>
+                <circle cx="56" cy="41" r="4.3"/>
+                <circle cx="42" cy="55" r="4.3"/><circle cx="70" cy="55" r="4.3"/>
+              </g>
+            </g>
+            <g transform="rotate(10 166 39)">
+              <rect x="138" y="11" width="56" height="56" rx="12" fill="#fff" stroke="#183c5b" stroke-width="4"/>
+              <g fill="#183c5b">
+                <circle cx="152" cy="25" r="4.3"/><circle cx="180" cy="25" r="4.3"/>
+                <circle cx="152" cy="39" r="4.3"/><circle cx="180" cy="39" r="4.3"/>
+                <circle cx="152" cy="53" r="4.3"/><circle cx="180" cy="53" r="4.3"/>
+              </g>
+            </g>
+          </svg>
           <svg class="trophy" viewBox="0 0 120 120" fill="none">
             <path d="M32 23h56v17c0 25-11 38-28 38S32 65 32 40V23Z" fill="#F4C34F" stroke="#D59B24" stroke-width="4"/>
             <path d="M32 31H18v11c0 16 9 25 25 25M88 31h14v11c0 16-9 25-25 25" stroke="#D59B24" stroke-width="7" stroke-linecap="round"/>

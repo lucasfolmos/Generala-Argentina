@@ -341,6 +341,34 @@ function roundedRect(context, x, y, width, height, radius) {
   context.closePath();
 }
 
+function drawPosterDie(context, centerX, centerY, size, rotation, pips) {
+  context.save();
+  context.translate(centerX, centerY);
+  context.rotate(rotation);
+  context.shadowColor = 'rgba(24, 60, 91, .3)';
+  context.shadowBlur = 12;
+  context.shadowOffsetY = 8;
+  roundedRect(context, -size / 2, -size / 2, size, size, size * .18);
+  context.fillStyle = '#183c5b';
+  context.fill();
+  context.shadowColor = 'transparent';
+  context.shadowBlur = 0;
+  context.shadowOffsetY = 0;
+  roundedRect(context, -size / 2 + 6, -size / 2 + 6, size - 12, size - 12, size * .15);
+  const face = context.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2);
+  face.addColorStop(0, '#ffffff');
+  face.addColorStop(1, '#eaf7fc');
+  context.fillStyle = face;
+  context.fill();
+  context.fillStyle = '#183c5b';
+  for (const [x, y] of pips) {
+    context.beginPath();
+    context.arc((x - .5) * size, (y - .5) * size, size * .07, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.restore();
+}
+
 function drawSharePoster(rankedPlayers) {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -389,6 +417,13 @@ function drawSharePoster(rankedPlayers) {
   context.strokeStyle = '#f4c34f';
   context.lineWidth = 5;
   context.stroke();
+
+  drawPosterDie(context, 390, 675, 128, -Math.PI / 18, [
+    [.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]
+  ]);
+  drawPosterDie(context, 690, 675, 128, Math.PI / 18, [
+    [.27, .27], [.73, .27], [.27, .5], [.73, .5], [.27, .73], [.73, .73]
+  ]);
 
   context.fillStyle = '#d59b24';
   context.beginPath();
@@ -449,10 +484,16 @@ function drawSharePoster(rankedPlayers) {
   context.textAlign = 'center';
   context.fillStyle = '#6d8495';
   context.font = '600 27px system-ui, sans-serif';
-  context.fillText('Dados, sobremesa y amigos.', 540, 1710);
+  context.fillText('Dados, sobremesa y amigos.', 540, 1640);
   context.fillStyle = '#bd5747';
   context.font = '700 24px system-ui, sans-serif';
-  context.fillText('¡Gracias por jugar!', 540, 1760);
+  context.fillText('¡Gracias por jugar!', 540, 1684);
+  context.fillStyle = '#183c5b';
+  context.font = '600 25px system-ui, sans-serif';
+  context.fillText('desarrollado por lucasfolmos', 540, 1730);
+  context.fillStyle = '#268dbb';
+  context.font = '700 25px monospace';
+  context.fillText('powered by >_Tech-House<', 540, 1774);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
